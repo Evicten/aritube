@@ -1,0 +1,16 @@
+[
+  {"id":"adamo","name":"Tim Adamo","tier":"core","match":["Tim Adamo","Timothy Adamo","T. Adamo","Adamo"],"require":["Adamo"],"also":["Tim","Timothy","T."],"queries":["Tim Adamo","Tim Adamo lecture","Tim Adamo twistor","Tim Adamo seminar"]},
+  {"id":"maldacena","name":"Juan Maldacena","tier":"core","match":["Maldacena"],"queries":["Juan Maldacena","Juan Maldacena lecture","Juan Maldacena talk","Maldacena black holes lecture","Maldacena AdS/CFT"]},
+  {"id":"mason","name":"Lionel Mason","tier":"core","match":["Lionel Mason","L. Mason","Mason (Oxford)","Mason, Oxford"],"queries":["Lionel Mason","Lionel Mason twistor","Lionel Mason lecture","Lionel Mason Oxford talk"]},
+  {"id":"skinner","name":"David Skinner","tier":"core","match":["David Skinner","D. Skinner","Skinner, Cambridge"],"queries":["David Skinner twistor","David Skinner physics lecture","David Skinner Cambridge amplitudes","David Skinner ambitwistor"]},
+  {"id":"strominger","name":"Andrew Strominger","tier":"core","match":["Strominger"],"queries":["Andrew Strominger","Andy Strominger","Strominger lecture","Strominger talk black holes","Strominger soft theorems"]},
+  {"id":"witten","name":"Edward Witten","tier":"follow","match":["Edward Witten","Ed Witten","E. Witten","Witten"],"queries":["Edward Witten lecture","Edward Witten talk","Witten IAS","Edward Witten colloquium","Ed Witten physics"]},
+  {"id":"arkani","name":"Nima Arkani-Hamed","tier":"follow","match":["Arkani"],"queries":["Nima Arkani-Hamed","Nima Arkani-Hamed lecture","Arkani-Hamed amplitudes","Arkani-Hamed talk","Nima Arkani-Hamed spacetime"]},
+  {"id":"costello","name":"Kevin Costello","tier":"follow","match":["Kevin Costello","K. Costello"],"queries":["Kevin Costello","Kevin Costello lecture","Kevin Costello Perimeter","Kevin Costello twistor"]},
+  {"id":"cotler","name":"Jordan Cotler","tier":"follow","match":["Cotler"],"queries":["Jordan Cotler","Jordan Cotler talk","Jordan Cotler gravity"]},
+  {"id":"freidel","name":"Laurent Freidel","tier":"follow","match":["Freidel"],"queries":["Laurent Freidel","Laurent Freidel lecture","Laurent Freidel talk"]},
+  {"id":"pasterski","name":"Sabrina Pasterski","tier":"follow","match":["Pasterski"],"channels":["PhysicsGirl"],"queries":["Sabrina Pasterski","Sabrina Pasterski lecture","Pasterski celestial","Sabrina Gonzalez Pasterski"]},
+  {"id":"paquette","name":"Natalie Paquette","tier":"follow","match":["Natalie Paquette","N. Paquette"],"queries":["Natalie Paquette","Natalie Paquette lecture","Natalie Paquette talk"]},
+  {"id":"puhm","name":"Andrea Puhm","tier":"follow","match":["Puhm"],"queries":["Andrea Puhm","Andrea Puhm lecture"]},
+  {"id":"taylor","name":"Tomasz Taylor","tier":"follow","match":["Tomasz Taylor","Tomasz R. Taylor","Tomasz R Taylor","T. R. Taylor","Tomek Taylor"],"queries":["Tomasz Taylor","Tomasz Taylor celestial","Tomasz Taylor physics talk"]}
+]

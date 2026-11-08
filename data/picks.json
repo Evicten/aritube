@@ -1,0 +1,873 @@
+{
+ "topics": [
+  {
+   "id": "celestial",
+   "name": "Celestial & flat holography"
+  },
+  {
+   "id": "twistor",
+   "name": "Twistors"
+  },
+  {
+   "id": "amplitudes",
+   "name": "Scattering amplitudes"
+  },
+  {
+   "id": "qg",
+   "name": "Quantum gravity & holography"
+  },
+  {
+   "id": "qft",
+   "name": "QFT, strings & symmetry"
+  },
+  {
+   "id": "math",
+   "name": "Mathematical physics"
+  },
+  {
+   "id": "foundations",
+   "name": "Foundations"
+  },
+  {
+   "id": "italiano",
+   "name": "In italiano"
+  }
+ ],
+ "series": [
+  {
+   "id": "simons-2026",
+   "title": "Simons Collaboration on Celestial Holography — Annual Meeting 2026",
+   "topic": "celestial",
+   "level": "research",
+   "kind": "conference",
+   "videos": [
+    "Am7ppWSvphc",
+    "0ZdHAqPMejE",
+    "W-OBJZuov0w",
+    "s6kqpAS2KSQ",
+    "78EBfQSSCu0",
+    "zQe-ZQEzLSc",
+    "MY-gb5ts7oM",
+    "HHvTlGOGZ3s"
+   ]
+  },
+  {
+   "id": "simons-2025",
+   "title": "Simons Collaboration on Celestial Holography — Annual Meeting 2025",
+   "topic": "celestial",
+   "level": "research",
+   "kind": "conference",
+   "videos": [
+    "heD83UmU32Y",
+    "-X-LFktdc6I",
+    "Jd5eVS_YlhQ",
+    "B85Q683qCUs",
+    "gM6yb4E9wK0",
+    "lt_wq70ZRt8",
+    "uqvQFdAttq4",
+    "8Ii1dh5jfcg"
+   ]
+  },
+  {
+   "id": "strominger-ir",
+   "title": "Strominger — Lectures on the Infrared Structure of Gravity and Gauge Theory (Harvard)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "lvyyxkjwSCg",
+    "yeMZKViadhw",
+    "swrNwD0ypaE",
+    "xZ2FG1kLb9I",
+    "WxCY-K-Jb4A",
+    "OXl7IXT7_Cw",
+    "Yx7PWgfC1dw",
+    "60U7_P2XJlQ",
+    "8Aml1ToQtt4"
+   ]
+  },
+  {
+   "id": "raclariu-iip",
+   "title": "Raclariu — Introduction to Celestial Holography",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "_XEAIKbCWUU",
+    "cCfaq6MADAU",
+    "r_nLWPw9y0A",
+    "eDGc3b4XIFE"
+   ]
+  },
+  {
+   "id": "donnay-isqg",
+   "title": "Donnay — Celestial Holography (ISQG school)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "swFe8557gm4",
+    "HaXYbSplUq0",
+    "Z7B_IpBZUSk"
+   ]
+  },
+  {
+   "id": "pasterski-sagex",
+   "title": "Pasterski — Celestial Amplitudes (SAGEX)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "FT-CFJyUMyk",
+    "XhMD3DJ0Brk",
+    "0vpSxLmZjQ8",
+    "1hyb71r_Q4c"
+   ]
+  },
+  {
+   "id": "adamo-ggi-celestial",
+   "title": "Adamo — Celestial Holography (GGI)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "IXYA8N3tATw",
+    "VEPTMUgXfi8",
+    "_VFUHLFrCos"
+   ]
+  },
+  {
+   "id": "puhm-ggi",
+   "title": "Puhm — A Celestial Holography Primer (GGI)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "J2kq7xHkPQY",
+    "6D-BWK1aq_Q"
+   ]
+  },
+  {
+   "id": "himwich-ias",
+   "title": "Himwich — Intro to Celestial Holography (IAS)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "q_UNhAFbM4Y",
+    "8uIdA7vWntE"
+   ]
+  },
+  {
+   "id": "pasterski-ias",
+   "title": "Pasterski — Asymptotic Symmetries and Detectors (IAS)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "t3G2FmoJYdE",
+    "hvHaGL3hPww"
+   ]
+  },
+  {
+   "id": "grumiller-carroll",
+   "title": "Grumiller — Carrollian Physics & Holography (ISQG school)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "H0IvgdFXPJ8",
+    "S1yquVMJ5NA",
+    "u-nSyVbv0nY"
+   ]
+  },
+  {
+   "id": "banerjee-celestial",
+   "title": "Banerjee — Lectures on Celestial Amplitudes",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "zn7vdwWEXMc",
+    "Tb-b5YEffJU",
+    "OvksgjTvpj8",
+    "fwm4XFhpibo",
+    "xkL8p1905jM",
+    "0JZBpwfpmq8",
+    "6kSSkNv0ikw",
+    "zfKapqeCK3U"
+   ]
+  },
+  {
+   "id": "adamo-esi",
+   "title": "Adamo — Twistors and Amplitudes (ESI)",
+   "topic": "twistor",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "ehT75r0dgxA",
+    "CBbPpa4rBls"
+   ]
+  },
+  {
+   "id": "adamo-ggi-twistor",
+   "title": "Adamo — Twistor Approach to Asymptotic Symmetries and Flat Holography (GGI)",
+   "topic": "twistor",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "mXPp_Gfg0Lw",
+    "Od0TwCMl6LA",
+    "DG3tT9jBQi4"
+   ]
+  },
+  {
+   "id": "mason-ihes",
+   "title": "Mason — From Twistors to Gravitational Scattering (IHES)",
+   "topic": "twistor",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "v1iMBB7w1Ew",
+    "yG1zknG7Eug"
+   ]
+  },
+  {
+   "id": "twistor-intro-ktwig",
+   "title": "Introduction to Twistor Theory (Warsaw)",
+   "topic": "twistor",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "-adgvBoLgTQ",
+    "mCOSzHcmNLc",
+    "bQ5Kq692Ho4"
+   ]
+  },
+  {
+   "id": "mason-integrable",
+   "title": "Mason — Self-duality, Twistors and Integrable Systems",
+   "topic": "twistor",
+   "level": "research",
+   "kind": "course",
+   "videos": [
+    "GxQYeHS2CJo",
+    "J4I9dkgqfIk",
+    "9yhtZXIExMI",
+    "KZqbfXjYDjk"
+   ]
+  },
+  {
+   "id": "costello-topholo",
+   "title": "Costello — Topological Holography (Perimeter)",
+   "topic": "twistor",
+   "level": "research",
+   "kind": "course",
+   "videos": [
+    "_nRhVRmBBTI",
+    "aqRpv5eISTM",
+    "C6PcGq8a2UA",
+    "hQinyV4ucuY",
+    "Rx8FZ7X1baI",
+    "ur-z6u8ge-I",
+    "mJJEkTanpgw",
+    "5uBNNrgYky8"
+   ]
+  },
+  {
+   "id": "amp-school-2022",
+   "title": "Amplitudes Summer School 2022",
+   "topic": "amplitudes",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "XgFVmwOvVZ4",
+    "5Bj1DiqPM_k",
+    "8rKXljl8H-g",
+    "JhujU_aSzQA",
+    "1z6-RG8MgZk",
+    "_dxg-KJyYEM",
+    "-9Ru-QTtzZY",
+    "Qxv841HJAyM",
+    "o7T9AFe4wKc",
+    "COR-kLJIBCo",
+    "6Jr6tgcKSl0",
+    "5U0sZ2JMUXQ",
+    "IIDzwPr0UmM",
+    "c5bCETYKw0o"
+   ]
+  },
+  {
+   "id": "henn-sagex",
+   "title": "Henn — Introduction to Scattering Amplitudes (SAGEX)",
+   "topic": "amplitudes",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "7vxBqoHlDuM",
+    "qTtH3kgityI",
+    "obuDP6YscOE",
+    "xiDLACbwRec"
+   ]
+  },
+  {
+   "id": "oconnell-dc",
+   "title": "O'Connell — The Double Copy (ICTP-SAIFR)",
+   "topic": "amplitudes",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "Vi2SJTmJbTA",
+    "wDdo7kGOSBQ"
+   ]
+  },
+  {
+   "id": "he-scattering-eq",
+   "title": "Song He — Scattering Equations",
+   "topic": "amplitudes",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "al7ND-TfCXo",
+    "ILhZgg_DOLE",
+    "tpp-qQCRwbo",
+    "9nrrVMy0Hi8"
+   ]
+  },
+  {
+   "id": "arkani-chow",
+   "title": "Arkani-Hamed — Chow Lectures 2025: Geometry & Combinatorics of Scattering Amplitudes",
+   "topic": "amplitudes",
+   "level": "research",
+   "kind": "course",
+   "videos": [
+    "yDUdrx9W9Zs",
+    "LsOKLZV4dPk"
+   ]
+  },
+  {
+   "id": "harlow-urbino",
+   "title": "Harlow — Quantum Gravity Lectures (Urbino)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "0MZXjZvXxQQ",
+    "gHzSbwLC9fw",
+    "2I0wVns-4Kk"
+   ]
+  },
+  {
+   "id": "penedones-adscft",
+   "title": "Penedones — Introduction to AdS/CFT (TASI)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "iV6Eng_Jtgs",
+    "G5s6LZo6gsI",
+    "anCQRWeStSo",
+    "6eq9_q-OLHI"
+   ]
+  },
+  {
+   "id": "harlow-tasi",
+   "title": "Harlow — The Emergence of Bulk Physics in AdS/CFT (TASI)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "ssNuhPSPlPw",
+    "OJU2cJOR9ZA",
+    "jmVaCWQpB4M",
+    "yNkwiRJw7as"
+   ]
+  },
+  {
+   "id": "headrick-tasi",
+   "title": "Headrick — Entanglement in Field Theory and Holography (TASI)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "ah5-P3lURvU",
+    "t5EKHzUB2ek",
+    "6QLYX9wt-8g",
+    "-pgWVCZoLLc"
+   ]
+  },
+  {
+   "id": "almheiri-iias",
+   "title": "Almheiri — The Black Hole Information Paradox",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "tuGjx9zc2Zc",
+    "20qZ03u4tB8"
+   ]
+  },
+  {
+   "id": "jt-matrix-st4",
+   "title": "Matrix Models and JT Gravity (ST4 school)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "Boz8WGdDYjY",
+    "vYc_6ZY-iyo",
+    "I_HYXZBJ-zs",
+    "D4hHWvRdfYg",
+    "vgM_l7PQ6Pw"
+   ]
+  },
+  {
+   "id": "cotler-ds",
+   "title": "Cotler — de Sitter Quantum Cosmology (IAS)",
+   "topic": "qg",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "phu56gMtpcM",
+    "Imiig41_UoQ"
+   ]
+  },
+  {
+   "id": "vidotto-lqg",
+   "title": "Vidotto — Covariant Loop Quantum Gravity (Loops'24 school)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "zJ1_rXc8edA",
+    "csTvfLv2P7E"
+   ]
+  },
+  {
+   "id": "bagger-susy",
+   "title": "Bagger — Supersymmetry and Superspace (IAS)",
+   "topic": "qft",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "y-6qIChRtOY",
+    "dnYeZ4EPdSI",
+    "3Jv0OkfLsCc"
+   ]
+  },
+  {
+   "id": "rychkov-bootstrap",
+   "title": "Rychkov — Conformal Bootstrap (ICTP)",
+   "topic": "qft",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "OPxXGWFM8ts",
+    "nResVumcJ3I"
+   ]
+  },
+  {
+   "id": "sen-sspt",
+   "title": "Sen — Aspects of Superstring Perturbation Theory",
+   "topic": "qft",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "o10dGADGoN8",
+    "RQvrjV7u7RE",
+    "SSjQvVSeJKQ",
+    "kkks1WSdnqQ"
+   ]
+  },
+  {
+   "id": "witten-sw",
+   "title": "Witten — Seiberg-Witten Theory (IAS)",
+   "topic": "qft",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "EC1SvnjYWsA",
+    "9nPU3WNhH-0"
+   ]
+  },
+  {
+   "id": "paquette-tasi",
+   "title": "Paquette — Mathematics of String Dualities (TASI 2021)",
+   "topic": "qft",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "PZxNWEL7XVE",
+    "bOnRvNZUV1s",
+    "E_XKeopbSAI",
+    "s3Qnsjf167s"
+   ]
+  },
+  {
+   "id": "schuller-anatomy",
+   "title": "Schuller — Lectures on the Geometric Anatomy of Theoretical Physics",
+   "topic": "math",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "V49i_LM8B0E",
+    "AAJB9l-HAZs",
+    "6EIWRg-6ftQ",
+    "1wyOoLUjUeI",
+    "hiD6Tz06k30",
+    "uGEV0Wk0eIk",
+    "Fa6SRAwY80Y",
+    "4l-qzZOZt50",
+    "UPGoXBfm6Js",
+    "XZcKSoI17r0",
+    "V0TPgeiyWCo",
+    "QLnzIOGIvfo",
+    "mJ8ZDdA10GY",
+    "Vlbcd_lPNMA",
+    "H1D09cuFWlM",
+    "G9uVcit_VwY",
+    "h-d8TUg022A",
+    "7qO5y6Es9Ns",
+    "vYAXjTGr_eM",
+    "q2GYZz6q3QI",
+    "jFvyeufXyW0",
+    "KhagmmNvOvQ",
+    "jGHaZc2fuX8",
+    "j36o4DLLK2k",
+    "ClIVG7ilm_Q",
+    "C93KzJ7-Es4",
+    "Way8FfcMpf0",
+    "F3oGhXNhIDo"
+   ]
+  },
+  {
+   "id": "arakawa-voa",
+   "title": "Arakawa — Introduction to Vertex Algebras",
+   "topic": "math",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "nnMSu9p-C84",
+    "vIvZ2_dqUVQ"
+   ]
+  },
+  {
+   "id": "mit-8962",
+   "title": "MIT 8.962 General Relativity (Scott Hughes, 2020)",
+   "topic": "foundations",
+   "level": "intro",
+   "kind": "course",
+   "videos": [
+    "iRVfaR3N5K4",
+    "TiHHz3sKDbY",
+    "H6eR3sG524M",
+    "h9xaoGkyHwg",
+    "OOmZkNa72t4",
+    "6MssatXXAzc",
+    "gnWKpHUj11w",
+    "LoIq6KElVxs",
+    "4QPKWFme0k4",
+    "JWSdeg4jkoY",
+    "d1dtqw7f6pw",
+    "OIjLUzS6SQA",
+    "JNWXzIFcf3g",
+    "9lIgAPvppk0",
+    "Oxk2nnuC130",
+    "R2vL2wLqGYg",
+    "pUqA_iHLBWQ",
+    "wBvXOb59l-k",
+    "p_10lgn2BiI",
+    "PVYTNKZDHBo",
+    "K1vpc9YwlQI",
+    "ZqF-7bjnzCU",
+    "_uNWqE3LS1E"
+   ]
+  },
+  {
+   "id": "arezzo-geodiff",
+   "title": "Arezzo — Geometria differenziale (ICTP)",
+   "topic": "italiano",
+   "level": "intro",
+   "kind": "course",
+   "lang": "it",
+   "videos": [
+    "tKnBj7B2PSg",
+    "j4fLmI0MlnU",
+    "PwqmE50hJFY"
+   ]
+  },
+  {
+   "id": "puhm-ipht",
+   "title": "Puhm — Celestial Holography Primer (IPhT, 5 lectures)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "LqI69yC10-M",
+    "hSQZMfu7S5o",
+    "egAd95MkdGI",
+    "2-ZQi_cS2c8",
+    "rU7j1PGe-Pw"
+   ]
+  },
+  {
+   "id": "puhm-tasi",
+   "title": "Puhm — Asymptotic Symmetries (TASI)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "OKGGybE9jlk",
+    "fFrlUyF5jPg",
+    "TK5swqsougo",
+    "26du2SR-c2U"
+   ]
+  },
+  {
+   "id": "puhm-ggi-gr",
+   "title": "Puhm — Advanced General Relativity (GGI)",
+   "topic": "foundations",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "8CyIBJdduYs",
+    "QuB3Ika2OLw",
+    "e14ydP-va9g",
+    "ggHdWAMLoyQ",
+    "EnM-P1CJc5o",
+    "domADF-Fqts"
+   ]
+  },
+  {
+   "id": "maldacena-ias-adscft",
+   "title": "Maldacena — Lectures on AdS/CFT (IAS)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "rskh5m4J6O4",
+    "YycbEh2pRTQ",
+    "hifAAtaz4xw",
+    "NmJjVCSB6n4"
+   ]
+  },
+  {
+   "id": "maldacena-tasi-bh",
+   "title": "Maldacena — Quantum Aspects of Black Holes (TASI)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "HMt8qZCuREs",
+    "XnFHZjrcy4Y",
+    "fJskqGP6HDE"
+   ]
+  },
+  {
+   "id": "maldacena-toy",
+   "title": "Maldacena — Toy Models for Black Holes (IAS)",
+   "topic": "qg",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "PMhSQo6Tfz0",
+    "JrfDW9p_l3Q",
+    "B__RT6b7Fl8"
+   ]
+  },
+  {
+   "id": "harvard-phys211",
+   "title": "Harvard PHYS 211 Black Holes — guest classes (Maldacena, Strominger)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "course",
+   "videos": [
+    "5bJl9AnWgM0",
+    "Nvca4ejWBAk",
+    "FurIXQonH0Q",
+    "82PR6pflYAo",
+    "mU6Fitv9C6E"
+   ]
+  },
+  {
+   "id": "arkani-saifr",
+   "title": "Arkani-Hamed — Advanced Topics in Amplitudes (ICTP-SAIFR)",
+   "topic": "amplitudes",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "lJwn4R3PeNc",
+    "YozGfYf5wC0",
+    "L0fx8TSe46k",
+    "Jx2DLPw_sz0"
+   ]
+  },
+  {
+   "id": "costello-notredame",
+   "title": "Costello — Supersymmetric Gauge Theory and Derived Geometry (Notre Dame)",
+   "topic": "math",
+   "level": "research",
+   "kind": "course",
+   "videos": [
+    "TDV0MdA2YBM",
+    "trMrhmde-qM",
+    "JgPBZ-Awo1I"
+   ]
+  }
+ ],
+ "singles": [
+  {
+   "topic": "celestial",
+   "level": "grad",
+   "videos": [
+    "AEiTNnd6-J4",
+    "RBmo6VdCRLs",
+    "XS1HOXUV3r4",
+    "SB6gXUiAalA",
+    "IFshBJ381yo"
+   ]
+  },
+  {
+   "topic": "celestial",
+   "level": "research",
+   "videos": [
+    "Mm1tlFBWTp0",
+    "cu90mzM-eh4",
+    "KyQUJq1Ogy0",
+    "gpzXlQzsuCY",
+    "t_7YbZwgmC4",
+    "gLZ9LQM5EWQ",
+    "wNLNIL81T_s",
+    "YBHyKaYvD0c",
+    "VyvZXwiWkK4",
+    "gpa4yfbPIHQ",
+    "tlAVQjiqISo",
+    "z_ivr0WeuOs",
+    "3oFWFzuIfeo",
+    "4uHm3Rd58WU"
+   ]
+  },
+  {
+   "topic": "twistor",
+   "level": "grad",
+   "videos": [
+    "hZA6GELmVz8",
+    "wWRBX_UtIu8",
+    "TcHHksbXAIk",
+    "KnynWh6VuCw",
+    "SBdW978Ii_E"
+   ]
+  },
+  {
+   "topic": "twistor",
+   "level": "research",
+   "videos": [
+    "xLSfWhfIPW8",
+    "TfYLdo2dHuI",
+    "4kIPIR1gBPw",
+    "0JTw01kTuzI",
+    "3pmew3IKfHg",
+    "h9Tyv_ZgfRA",
+    "ZlDNpPHvA8A",
+    "7bG2-e6d9XY",
+    "fQhNd8uMB2U",
+    "GhgVidyvtlA",
+    "JA6hbZf8D-g"
+   ]
+  },
+  {
+   "topic": "amplitudes",
+   "level": "grad",
+   "videos": [
+    "sYvrAZ26IVs",
+    "Qr6occPk5Pk"
+   ]
+  },
+  {
+   "topic": "amplitudes",
+   "level": "research",
+   "videos": [
+    "mF_vqDt-ETU",
+    "dgxIIR3cTSM",
+    "rGWBGBXKc2o"
+   ]
+  },
+  {
+   "topic": "qg",
+   "level": "grad",
+   "videos": [
+    "2yx66ZEVavg",
+    "sYqtGXN59uE",
+    "66mgorA3kbo"
+   ]
+  },
+  {
+   "topic": "qg",
+   "level": "research",
+   "videos": [
+    "wiWsP8lboX8",
+    "aJc0R4qwZQw",
+    "EIgV-D3bXww"
+   ]
+  },
+  {
+   "topic": "qft",
+   "level": "grad",
+   "videos": [
+    "IRDpW7QOyGw",
+    "keD_9IwnDWU",
+    "-PhIcG5d9cg",
+    "0xvApjDvctU",
+    "f6uLGLuP2eo",
+    "jEEQO-tcyHc",
+    "QGUBkG_rjWY"
+   ]
+  },
+  {
+   "topic": "math",
+   "level": "grad",
+   "videos": [
+    "uIWUya3QfOQ",
+    "cuJY14BYac4",
+    "0M6iYaA67Mo",
+    "ocDKyn2h4_g"
+   ]
+  },
+  {
+   "topic": "math",
+   "level": "research",
+   "videos": [
+    "fcN3zackS9I",
+    "f2xbc9BdPsI"
+   ]
+  },
+  {
+   "topic": "foundations",
+   "level": "intro",
+   "videos": [
+    "GbqA9Xn_iM0",
+    "lEovyfCFtBs",
+    "PqoruRAbDsk"
+   ]
+  },
+  {
+   "topic": "italiano",
+   "level": "intro",
+   "lang": "it",
+   "videos": [
+    "m0KROKzjDoA",
+    "MzJ8aoKUA48",
+    "SnlKarX1tQw",
+    "mRALwv-5gEU"
+   ]
+  },
+  {
+   "topic": "italiano",
+   "level": "grad",
+   "lang": "it",
+   "videos": [
+    "08TRWnguOuM"
+   ]
+  }
+ ]
+}
