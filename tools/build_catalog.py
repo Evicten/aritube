@@ -1,6 +1,9 @@
 """Build data/catalog.json from picks + researcher search results.
 - metadata (title/channel/duration/date) is fetched with yt-dlp and cached in data/raw/meta_cache.json
-Usage: python3 tools/build_catalog.py
+- the date each video first appeared on AriTube is kept in data/raw/first_seen.json (for "New this week")
+Usage: python3 tools/build_catalog.py [--fetch-meta] [--keep-unknown]
+  --keep-unknown: when YouTube refuses a metadata lookup, don't mark the video unavailable (used by
+                  the nightly job, because YouTube sometimes blocks lookups from GitHub's servers)
 """
 import json, re, subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
@@ -19,9 +22,10 @@ BAD_CH = re.compile(r'podcast|ASMR|Turing|History of Scientists|Cosmora|Know Tim
                     r'World Science Festival|Guardian|Cambridge Union|Hot Girl|In The Money|Unstoppable Mind|InfoX|Brian Keating|QuantumFracture|'
                     r'Cosmic clarity|Lex |Clips|New Wine|bilkable|GP1|Cotler Institute|ideacity|TAUVOD|ELNET|Pearson TV|Sam Harris|apex|'
                     r'snowman|coobie|Nandimn|JstorPlays|Heitor|dkselect|vpro|Creative Commons Media|Intellectual Rigour|Trev M|Rimantas|'
-                    r'Etoile Riante|Perspektywy|Campos y Cuerdas|La Escala de Fermi|Science Museum|harvardstemcell|Dr Brian|PSW Science|Viktór', re.I)
+                    r'Etoile Riante|Perspektywy|Campos y Cuerdas|La Escala de Fermi|Science Museum|harvardstemcell|Dr Brian|PSW Science|Viktór|'
+                    r'New Scientist|Zenvora|Big Think|StarTalk|Closer To Truth|Theories of Everything', re.I)
 BAD_T = re.compile(r'apex|legends|Irwin|Michal Cotler|Stefano Adamo|MXGP|ASMR|Rev\. |Lord is my|Meet Edward Witten|smartest|explains The String|'
-                   r'HLF Laureate|Newton Medal|Portraits|subtitles', re.I)
+                   r'HLF Laureate|Newton Medal|Portraits|subtitles|^#\d+|\bEp(isode)?\.? ?\d+\b|\bpodcast\b|\binterview\b|\bvlog\b|Says Physics| in Denmark$', re.I)
 
 def match_researchers(title, channel):
     out = []
@@ -94,7 +98,8 @@ def fetch(chunk):
         if len(p) == 6:
             out[p[0]] = {'date': p[1] if p[1] != 'NA' else None, 'channel': p[2], 'duration': int(p[3]) if p[3].isdigit() else None,
                          'views': int(p[4]) if p[4].isdigit() else None, 'title': p[5]}
-    for c in chunk: out.setdefault(c, {'unavailable': True})
+    if '--keep-unknown' not in sys.argv:
+        for c in chunk: out.setdefault(c, {'unavailable': True})
     return out
 chunks = [missing[i:i + 10] for i in range(0, len(missing), 10)]
 with ThreadPoolExecutor(10) as ex:
@@ -103,6 +108,11 @@ with ThreadPoolExecutor(10) as ex:
         if i % 10 == 0: json.dump(cache, open(cache_path, 'w'))
 json.dump(cache, open(cache_path, 'w'))
 
+# Videos found by the nightly search wait in data/inbox.json until an editor accepts or rejects
+# them on the site (tools/apply_review.py then moves them out). data/overrides.json holds fields,
+# such as a topic, that an editor chose for a video.
+inbox = set(json.load(open(P('data/inbox.json')))) if os.path.exists(P('data/inbox.json')) else set()
+overrides = json.load(open(P('data/overrides.json'))) if os.path.exists(P('data/overrides.json')) else {}
 out = []
 for vid, v in videos.items():
     m = cache.get(vid, {})
@@ -117,9 +127,17 @@ for vid, v in videos.items():
     if not v['title']: continue
     for rid in match_researchers(v['title'], v['channel']):
         if rid not in v['researchers']: v['researchers'].append(rid)
+    if vid in overrides: v.update(overrides[vid])
     if not v['topics']: v['topics'] = [guess_topic(v['title'])]
+    if vid in inbox and not v['pick']: v['inbox'] = True
     v.setdefault('lang', 'en'); v.setdefault('level', 'research')
     out.append(v)
+seen_path = P('data/raw/first_seen.json')
+seen = json.load(open(seen_path)) if os.path.exists(seen_path) else {}
+today = __import__('datetime').date.today().isoformat()
+for v in out:
+    v['added'] = seen.setdefault(v['id'], today)
+json.dump(dict(sorted(seen.items())), open(seen_path, 'w'), indent=0)
 out.sort(key=lambda v: (not v['pick'], -(int(v['date'] or 0))))
 valid = {v['id'] for v in out}
 for s in series_out: s['videos'] = [x for x in s['videos'] if x in valid]

@@ -69,6 +69,133 @@
    ]
   },
   {
+   "id": "himwich-ias",
+   "title": "Himwich — Intro to Celestial Holography (IAS PiTP 2026)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "q_UNhAFbM4Y",
+    "8uIdA7vWntE",
+    "SrpmZJQh2XU"
+   ]
+  },
+  {
+   "id": "pasterski-ias",
+   "title": "Pasterski — Asymptotic Symmetries and Detectors (IAS PiTP 2026)",
+   "topic": "celestial",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "t3G2FmoJYdE",
+    "hvHaGL3hPww"
+   ]
+  },
+  {
+   "id": "arkani-pitp",
+   "title": "Arkani-Hamed — Scattering Amplitudes and Dualities at Infinity (IAS PiTP 2026)",
+   "topic": "amplitudes",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "u8nCw1N1f0s",
+    "v9upMR4x3nc"
+   ]
+  },
+  {
+   "id": "bittleston-pitp",
+   "title": "Bittleston — A Primer on Self-Dual Theories (IAS PiTP 2026)",
+   "topic": "twistor",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "Lnwh4-6nx9g",
+    "FF_7wX3VuKE"
+   ]
+  },
+  {
+   "id": "budzik-pitp",
+   "title": "Budzik — Introduction to Twisted Holography (IAS PiTP 2026)",
+   "topic": "twistor",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "0Uvsf6qplUc",
+    "Rh3_hNB-cRY",
+    "SiGfbi9_o0k"
+   ]
+  },
+  {
+   "id": "dixon-pitp",
+   "title": "Dixon — The Soft and Collinear Structure of Scattering Amplitudes (IAS PiTP 2026)",
+   "topic": "amplitudes",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "5NHNN9ui-lc",
+    "vyMA0r2fELM"
+   ]
+  },
+  {
+   "id": "caronhuot-pitp",
+   "title": "Caron-Huot — Lorentzian Conformal Field Theory (IAS PiTP 2026)",
+   "topic": "qft",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "TRpHXRnf5G0",
+    "FYQmPzpY-YE",
+    "8F074jxgmIg",
+    "IMjBd9vdEWE"
+   ]
+  },
+  {
+   "id": "moult-pitp",
+   "title": "Moult — Energy Correlators (IAS PiTP 2026)",
+   "topic": "qft",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "-XpsA1ePxjA",
+    "gnp8kMyR5mE",
+    "Ea0QjZk_1h0"
+   ]
+  },
+  {
+   "id": "cotler-ds",
+   "title": "Cotler — de Sitter Quantum Cosmology (IAS PiTP 2026)",
+   "topic": "qg",
+   "level": "research",
+   "kind": "school",
+   "videos": [
+    "phu56gMtpcM",
+    "Imiig41_UoQ"
+   ]
+  },
+  {
+   "id": "bfss-pitp",
+   "title": "Lin & Herderschee — A Review of the BFSS Conjecture (IAS PiTP 2026)",
+   "topic": "qg",
+   "level": "grad",
+   "kind": "school",
+   "videos": [
+    "7hJlsbkpXTk",
+    "CxcyIiDukLI",
+    "klsO9i7UF-w"
+   ]
+  },
+  {
+   "id": "gong-pitp",
+   "title": "Gong Shows — short talks by participants (IAS PiTP 2026)",
+   "topic": "qft",
+   "level": "research",
+   "kind": "conference",
+   "videos": [
+    "7_nmGpbVPcE",
+    "FBe4l5kccXY"
+   ]
+  },
+  {
    "id": "strominger-ir",
    "title": "Strominger — Lectures on the Infrared Structure of Gravity and Gauge Theory (Harvard)",
    "topic": "celestial",
@@ -145,28 +272,6 @@
    "videos": [
     "J2kq7xHkPQY",
     "6D-BWK1aq_Q"
-   ]
-  },
-  {
-   "id": "himwich-ias",
-   "title": "Himwich — Intro to Celestial Holography (IAS)",
-   "topic": "celestial",
-   "level": "grad",
-   "kind": "school",
-   "videos": [
-    "q_UNhAFbM4Y",
-    "8uIdA7vWntE"
-   ]
-  },
-  {
-   "id": "pasterski-ias",
-   "title": "Pasterski — Asymptotic Symmetries and Detectors (IAS)",
-   "topic": "celestial",
-   "level": "grad",
-   "kind": "school",
-   "videos": [
-    "t3G2FmoJYdE",
-    "hvHaGL3hPww"
    ]
   },
   {
@@ -419,17 +524,6 @@
     "I_HYXZBJ-zs",
     "D4hHWvRdfYg",
     "vgM_l7PQ6Pw"
-   ]
-  },
-  {
-   "id": "cotler-ds",
-   "title": "Cotler — de Sitter Quantum Cosmology (IAS)",
-   "topic": "qg",
-   "level": "research",
-   "kind": "school",
-   "videos": [
-    "phu56gMtpcM",
-    "Imiig41_UoQ"
    ]
   },
   {
