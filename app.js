@@ -95,6 +95,10 @@ function rebuild() {
   V = all.filter(v => !hidden.has(v.id) && (!v.inbox || review[v.id]?.d === 'accept'));
   VMAP = new Map(all.map(v => [v.id, v]));
 }
+const addedAt = v => v.addedAt || (v.added ? Date.parse(v.added + 'T12:00') : 0);
+// Videos added to AriTube in the last 7 days (editors also see the automatic finds still to check).
+const newThisWeek = () => V.concat(CLOUD.editor ? INBOX : []).filter(v => addedAt(v) > Date.now() - 7 * 864e5)
+  .sort((a, b) => isPending(b) - isPending(a) || addedAt(b) - addedAt(a) || (b.date || '').localeCompare(a.date || ''));
 const isPending = v => !!(v && v.inbox && !(SH.review || {})[v.id]);
 const isFollowed = r => S.follow[r.id] !== undefined ? S.follow[r.id] : true;
 const prog = id => { const p = S.progress[id]; return p && p.d ? Math.min(1, p.t / p.d) : 0; };
@@ -297,6 +301,7 @@ function sidebar() {
       ${L('#/picks', I('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'), 'Picks for Ari', V.filter(v => v.pick).length)}
       ${L('#/series', I('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10"/>'), 'Courses & schools', SERS.length)}
       ${L('#/all', I('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'), 'Everything', V.length)}
+      ${L('#/new', I('<path d="M12 3l1.9 4.6L19 8.3l-3.8 3.4 1.1 5L12 14.2 7.7 16.7l1.1-5L5 8.3l5.1-.7z"/><path d="M19 3v4M21 5h-4"/>'), 'New this week', newThisWeek().length || null)}
       ${L('#/library', I('<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'), 'Library', inProgress + S.later.length || null)}
       ${CLOUD.editor ? L('#/inbox', I('<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/>'), 'To review', INBOX.length || null) : ''}
       ${L('#/stats', I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), 'My stats', streaks().cur ? `🔥 ${streaks().cur}` : null)}
@@ -331,20 +336,12 @@ function pageHome() {
   const later = S.later.map(id => VMAP.get(id)).filter(Boolean);
   const simons = ['simons-2026', 'simons-2025'].flatMap(id => SERIES.get(id)?.videos || []).map(id => VMAP.get(id)).filter(Boolean);
   const series = shuffle(SERS, seeded(today())).slice(0, 8);
-  const weekAgo = Date.now() - 7 * 864e5;
-  const addedAt = v => v.addedAt || (v.added ? Date.parse(v.added + 'T12:00') : 0);
-  const fresh = V.concat(CLOUD.editor ? INBOX : []).filter(v => addedAt(v) > weekAgo && !isWatched(v.id))
-    .sort((a, b) => isPending(b) - isPending(a) || addedAt(b) - addedAt(a) || (b.date || '').localeCompare(a.date || ''));
-  const toCheck = fresh.filter(isPending).length;
   const rnd = seeded(today() + 7);
   const feed = applyFilters(sortList(shuffle(V.filter(v => v.pick), rnd).concat(shuffle(V.filter(v => !v.pick), rnd))));
   main().innerHTML = `
     ${chipsHTML()}
     ${cont.length ? `<div class="row-title"><h2>Continue watching</h2><a href="#/library">Library</a></div><div class="shelf">${cont.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
     ${later.length ? `<div class="row-title"><h2>Watch later</h2><a href="#/library">See all</a></div><div class="shelf">${later.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
-    ${fresh.length ? `<div class="row-title"><h2>New this week! <small class="row-sub">Added to AriTube in the last 7 days</small></h2><a href="#/new">See all ${fresh.length}</a></div>
-      ${toCheck ? `<div class="check-note">🔎 ${toCheck === 1 ? '1 of these was' : `${toCheck} of these were`} found automatically and ${toCheck === 1 ? 'needs' : 'need'} checking. Is each one a real lecture? Only you can see the ones marked <b>To check</b> until you accept them. <a href="#/inbox">Check them all</a></div>` : ''}
-      <div class="shelf">${fresh.slice(0, 12).map(v => cardHTML(v, { showDate: true })).join('')}</div>` : ''}
     ${simons.length ? `<div class="row-title"><h2>Simons Collaboration on Celestial Holography</h2><a href="#/series/simons-2026">All talks</a></div><div class="shelf">${simons.map(v => cardHTML(v, { hideWho: false })).join('')}</div>` : ''}
     <div class="row-title"><h2>Courses & schools</h2><a href="#/series">See all ${SERS.length}</a></div>
     <div class="shelf">${series.map(seriesCardHTML).join('')}</div>
@@ -854,6 +851,13 @@ document.addEventListener('click', async e => {
   }
 });
 
+/* ---------------- new this week ---------------- */
+function pageNew() {
+  const list = newThisWeek(), toCheck = list.filter(isPending).length;
+  pageList('New this week', 'Videos added to AriTube in the last 7 days, newest first. Each card shows when it was uploaded to YouTube.', list, { showDate: true, empty: 'Nothing new this week. New talks by the researchers are found automatically every night.' });
+  if (toCheck) $('.page-head').insertAdjacentHTML('afterend', `<div class="check-note">🔎 ${toCheck === 1 ? '1 of these was' : `${toCheck} of these were`} found automatically and ${toCheck === 1 ? 'needs' : 'need'} checking. Is each one a real lecture? Only editors can see the ones marked <b>To check</b> until someone accepts them. <a href="#/inbox">Check them all</a></div>`);
+}
+
 /* ---------------- to review: videos found by the nightly search ---------------- */
 function pageInbox() {
   setTitle('To review');
@@ -1027,9 +1031,7 @@ function render(keepScroll) {
     case undefined: pageHome(); break;
     case 'picks': pageList('Picks for Ari', 'Hand-picked lectures, schools and talks.', V.filter(v => v.pick)); break;
     case 'all': pageList('Everything', `${V.length} videos`, V); break;
-    case 'new': { const cut = Date.now() - 30 * 864e5, at = v => v.addedAt || (v.added ? Date.parse(v.added + 'T12:00') : 0);
-      pageList('New on AriTube', 'Talks added in the last 30 days, newest first. New talks by the researchers are found automatically every night.' + (CLOUD.editor && INBOX.length ? ' The ones marked <b>To check</b> are visible only to editors until someone accepts them.' : ''),
-        V.concat(CLOUD.editor ? INBOX : []).filter(v => at(v) > cut).sort((a, b) => isPending(b) - isPending(a) || at(b) - at(a)), { showDate: true }); break; }
+    case 'new': pageNew(); break;
     case 'stats': pageStats(); break;
     case 'inbox': pageInbox(); break;
     case 'topic': pageTopic(parts[1]); break;
