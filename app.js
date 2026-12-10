@@ -122,12 +122,19 @@ function tickWatch(sec) {
   (S.days[k] = S.days[k] || {})[DEV] = (S.days[k][DEV] || 0) + sec;
   if (before < STREAK_MIN && before + sec >= STREAK_MIN) { renderTop(); toast(`🔥 ${streaks().cur}-day streak!`); }
 }
-// The first time stats exist, estimate past days from the watch history.
+// Estimate watching time for days before exact counting started, from the watch history:
+// a finished lecture counts its full length on the day it was finished, an unfinished one counts
+// the time reached. The estimate is stored under the device name 'import' and recomputed from
+// scratch each time, so running it again (e.g. after restoring a backup) never counts twice.
 function backfillDays() {
-  if (S.backfilled) return;
-  const add = (ts, sec) => { if (!ts || !sec) return; const k = dayKey(new Date(ts)); (S.days[k] = S.days[k] || {}).import = (S.days[k].import || 0) + Math.round(sec); };
+  const exact = Object.keys(S.days).filter(k => Object.keys(S.days[k]).some(d => d !== 'import')).sort();
+  const cutoff = exact[0] || dayKey(); // only estimate days before the first exactly counted day
+  const est = {};
+  const add = (ts, sec) => { if (!ts || !sec) return; const k = dayKey(new Date(ts)); if (k < cutoff) est[k] = (est[k] || 0) + Math.round(sec); };
   for (const [id, ts] of Object.entries(S.watched)) add(ts, VMAP.get(id)?.duration || S.progress[id]?.d);
   for (const [id, p] of Object.entries(S.progress)) if (!S.watched[id]) add(p.ts, p.t);
+  for (const k of Object.keys(S.days)) if (S.days[k].import !== undefined && !est[k]) { delete S.days[k].import; if (!Object.keys(S.days[k]).length) delete S.days[k]; }
+  for (const [k, sec] of Object.entries(est)) (S.days[k] = S.days[k] || {}).import = sec;
   S.backfilled = true; save();
 }
 
@@ -179,7 +186,8 @@ function cardHTML(v, opts = {}) {
   // inside a course page, show the position in that course; elsewhere, in the video's own course
   const p = prog(v.id), s = (opts.list && SERIES.get(opts.list)) || (v.series && SERIES.get(v.series));
   const part = s ? s.videos.indexOf(v.id) + 1 : 0;
-  const sub = [opts.hideWho ? esc(v.channel || '') : who, fmtViews(v.views)].filter(Boolean).join(' · ');
+  const up = opts.showDate && v.date ? new Date(`${v.date.slice(0, 4)}-${v.date.slice(4, 6)}-15`).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : '';
+  const sub = [opts.hideWho ? esc(v.channel || '') : who, fmtViews(v.views), up && `uploaded ${up}`].filter(Boolean).join(' · ');
   const href = `#/watch/${v.id}${opts.list ? `?list=${opts.list}` : ''}`;
   return `<article class="card" data-id="${v.id}">
     <a class="thumb" href="${href}">
@@ -334,9 +342,9 @@ function pageHome() {
     ${chipsHTML()}
     ${cont.length ? `<div class="row-title"><h2>Continue watching</h2><a href="#/library">Library</a></div><div class="shelf">${cont.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
     ${later.length ? `<div class="row-title"><h2>Watch later</h2><a href="#/library">See all</a></div><div class="shelf">${later.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
-    ${fresh.length ? `<div class="row-title"><h2>New this week!</h2><a href="#/new">See all ${fresh.length}</a></div>
+    ${fresh.length ? `<div class="row-title"><h2>New this week! <small class="row-sub">Added to AriTube in the last 7 days</small></h2><a href="#/new">See all ${fresh.length}</a></div>
       ${toCheck ? `<div class="check-note">🔎 ${toCheck === 1 ? '1 of these was' : `${toCheck} of these were`} found automatically and ${toCheck === 1 ? 'needs' : 'need'} checking. Is each one a real lecture? Only you can see the ones marked <b>To check</b> until you accept them. <a href="#/inbox">Check them all</a></div>` : ''}
-      <div class="shelf">${fresh.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
+      <div class="shelf">${fresh.slice(0, 12).map(v => cardHTML(v, { showDate: true })).join('')}</div>` : ''}
     ${simons.length ? `<div class="row-title"><h2>Simons Collaboration on Celestial Holography</h2><a href="#/series/simons-2026">All talks</a></div><div class="shelf">${simons.map(v => cardHTML(v, { hideWho: false })).join('')}</div>` : ''}
     <div class="row-title"><h2>Courses & schools</h2><a href="#/series">See all ${SERS.length}</a></div>
     <div class="shelf">${series.map(seriesCardHTML).join('')}</div>
@@ -761,10 +769,18 @@ function openModal(kind, arg) {
     $('#saveSettings').onclick = () => { S.apiKey = $('#apiKey').value.trim(); save(); close(); toast('Saved'); render(); };
   }
   if (kind === 'backup') {
-    body.innerHTML = `<h2>Back up / restore</h2><p>Your progress, Watch later, researchers and added videos live in this browser. Download a backup to move them to another device, or to send to whoever maintains the catalog.</p>
+    body.innerHTML = `<h2>Back up / restore</h2><p>Download a copy of your progress, Watch later, researchers, added videos and stats. Restoring a backup adds it to what is already here: nothing is lost, and your stats are filled in from the backup’s watch history.${CLOUD.user ? ' Because you’re signed in, it’s also saved to your account.' : ''}</p>
       <div class="form-actions" style="justify-content:flex-start"><button class="pill-btn primary" id="dl">Download backup</button><label class="pill-btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="ul" accept="application/json" hidden></label></div>`;
     $('#dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = `aritube-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); };
-    $('#ul').onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); S = Object.assign(defaults(), d); save(); rebuild(); close(); toast('Restored'); render(); } catch (err) { toast('Could not read that file'); } };
+    $('#ul').onchange = async e => {
+      let d; try { d = JSON.parse(await e.target.files[0].text()); } catch (err) { return toast('Could not read that file'); }
+      // Merge instead of replacing: nothing watched here or on other devices is lost.
+      const merged = SyncCore.union(SyncCore.pick(d), SyncCore.pick(S));
+      S = Object.assign(defaults(), { apiKey: S.apiKey || d.apiKey || '' }, merged);
+      rebuild(); backfillDays(); persist(); close(); render();
+      const n = Object.keys(d.watched || {}).length + Object.keys(d.progress || {}).length;
+      toast(`Imported ${n} lectures from the backup${CLOUD.user ? ' and synced them' : ''}. Your stats now include them.`);
+    };
   }
   $('#modal').hidden = false;
   setTimeout(() => body.querySelector('[autofocus]')?.focus(), 30);
@@ -949,10 +965,10 @@ document.addEventListener('mouseover', e => {
 function renderTop() {
   const st = streaks();
   const chip = $('#streakChip');
-  chip.hidden = !st.cur;
+  chip.hidden = !st.cur && !CLOUD.user;
   chip.textContent = `🔥 ${st.cur}`;
   chip.classList.toggle('pending', !st.todayDone);
-  chip.title = st.todayDone ? `${st.cur}-day streak` : `${st.cur}-day streak. Watch ${fmtMins(STREAK_MIN - daySecs(dayKey()))} today to keep it.`;
+  chip.title = st.todayDone ? `${st.cur}-day streak` : `${st.cur}-day streak. Watch ${fmtMins(STREAK_MIN - daySecs(dayKey()))} today to ${st.cur ? 'keep it' : 'start one'}.`;
   const acc = $('#account');
   if (!CLOUD.available) { acc.innerHTML = ''; return; }
   const u = CLOUD.user;
@@ -1013,7 +1029,7 @@ function render(keepScroll) {
     case 'all': pageList('Everything', `${V.length} videos`, V); break;
     case 'new': { const cut = Date.now() - 30 * 864e5, at = v => v.addedAt || (v.added ? Date.parse(v.added + 'T12:00') : 0);
       pageList('New on AriTube', 'Talks added in the last 30 days, newest first. New talks by the researchers are found automatically every night.' + (CLOUD.editor && INBOX.length ? ' The ones marked <b>To check</b> are visible only to editors until someone accepts them.' : ''),
-        V.concat(CLOUD.editor ? INBOX : []).filter(v => at(v) > cut).sort((a, b) => isPending(b) - isPending(a) || at(b) - at(a))); break; }
+        V.concat(CLOUD.editor ? INBOX : []).filter(v => at(v) > cut).sort((a, b) => isPending(b) - isPending(a) || at(b) - at(a)), { showDate: true }); break; }
     case 'stats': pageStats(); break;
     case 'inbox': pageInbox(); break;
     case 'topic': pageTopic(parts[1]); break;
@@ -1060,6 +1076,6 @@ document.addEventListener('keydown', e => {
 });
 
 rebuild();
-backfillDays();
+if (!S.backfilled) backfillDays();
 render();
 })();

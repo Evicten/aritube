@@ -282,7 +282,8 @@ tr.struck td:nth-child(2) { opacity: .45; text-decoration: line-through; }
 .signature { font-family: Caveat, "Segoe Script", cursive; font-size: 44px; line-height: 1; color: var(--accent); margin-top: 6px !important; transform: rotate(-4deg); transform-origin: left; display: inline-block; }
 
 /* ---------- accounts, streak, stats ---------- */
-.streak-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--accent-soft); color: var(--text); font-weight: 600; margin-right: 4px; }
+.streak-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--accent-soft); color: var(--text); font-weight: 600; margin-left: 4px; white-space: nowrap; }
+.row-sub { font-size: 13px; font-weight: 500; color: var(--text-3); margin-left: 8px; }
 .streak-chip.pending { opacity: .6; }
 #account { display: flex; align-items: center; margin-left: 4px; }
 .account-btn { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px transparent; }
@@ -323,7 +324,7 @@ tr.struck td:nth-child(2) { opacity: .45; text-decoration: line-through; }
 .bar-track i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
 .bar-val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
 a.bar-row:hover .bar-label { color: var(--accent); }
-@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 40px; } .bar-track { grid-column: 1 / -1; grid-row: 2; } .streak-chip { display: none; } }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 40px; } .bar-track { grid-column: 1 / -1; grid-row: 2; } .streak-chip { padding: 0 9px; } }
 
 /* ---------- to review ---------- */
 .rv-list { display: flex; flex-direction: column; gap: 12px; max-width: 900px; }
