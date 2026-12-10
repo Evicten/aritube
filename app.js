@@ -191,7 +191,7 @@ function cardHTML(v, opts = {}) {
   const p = prog(v.id), s = (opts.list && SERIES.get(opts.list)) || (v.series && SERIES.get(v.series));
   const part = s ? s.videos.indexOf(v.id) + 1 : 0;
   const up = opts.showDate && v.date ? new Date(`${v.date.slice(0, 4)}-${v.date.slice(4, 6)}-15`).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : '';
-  const sub = [opts.hideWho ? esc(v.channel || '') : who, fmtViews(v.views), up && `uploaded ${up}`].filter(Boolean).join(' · ');
+  const sub = [opts.hideWho ? esc(v.channel || '') : who, fmtViews(v.views)].filter(Boolean).join(' · ');
   const href = `#/watch/${v.id}${opts.list ? `?list=${opts.list}` : ''}`;
   return `<article class="card" data-id="${v.id}">
     <a class="thumb" href="${href}">
@@ -205,6 +205,7 @@ function cardHTML(v, opts = {}) {
       <div class="card-text">
         <a href="${href}" class="card-title" title="${esc(v.title)}">${esc(v.title)}</a>
         <div class="card-meta">${sub}</div>
+        ${up ? `<div class="card-meta">Uploaded ${up}</div>` : ''}
         ${s && !opts.inSeries ? `<div class="card-meta"><a href="#/series/${s.id}">${esc(s.title)}</a></div>` : ''}
       </div>
       <button class="card-menu" data-menu="${v.id}" data-list="${opts.list || ''}" aria-label="More actions"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
