@@ -95,6 +95,7 @@ function rebuild() {
   V = all.filter(v => !hidden.has(v.id) && (!v.inbox || review[v.id]?.d === 'accept'));
   VMAP = new Map(all.map(v => [v.id, v]));
 }
+const isPending = v => !!(v && v.inbox && !(SH.review || {})[v.id]);
 const isFollowed = r => S.follow[r.id] !== undefined ? S.follow[r.id] : true;
 const prog = id => { const p = S.progress[id]; return p && p.d ? Math.min(1, p.t / p.d) : 0; };
 const isWatched = id => !!S.watched[id] || prog(id) > 0.92;
@@ -183,7 +184,7 @@ function cardHTML(v, opts = {}) {
   return `<article class="card" data-id="${v.id}">
     <a class="thumb" href="${href}">
       <img loading="lazy" src="${thumb(v.id)}" alt="">
-      <span class="badge-tl">${v.pick ? '<span class="pick">★ Pick</span>' : ''}${part ? `<span>Part ${part}/${s.videos.length}</span>` : ''}${v.lang === 'it' ? '<span>IT</span>' : ''}${isWatched(v.id) ? '<span>✓ Watched</span>' : ''}</span>
+      <span class="badge-tl">${isPending(v) ? '<span class="check">To check</span>' : ''}${v.pick ? '<span class="pick">★ Pick</span>' : ''}${part ? `<span>Part ${part}/${s.videos.length}</span>` : ''}${v.lang === 'it' ? '<span>IT</span>' : ''}${isWatched(v.id) ? '<span>✓ Watched</span>' : ''}</span>
       ${v.duration ? `<span class="badge-dur">${fmtDur(v.duration)}</span>` : ''}
       ${p > 0.02 && !isWatched(v.id) ? `<span class="progress"><i style="width:${(p * 100).toFixed(1)}%"></i></span>` : ''}
     </a>
@@ -238,6 +239,7 @@ document.addEventListener('click', e => {
     <button data-act="watched">${isWatched(id) ? 'Mark as unwatched' : 'Mark as watched'}</button>
     <button data-act="yt">Open on YouTube</button>
     <button data-act="hide">${v && v.user ? 'Remove from my additions' : 'Hide this video'}</button>
+    ${CLOUD.editor && isPending(v) ? `<div class="pop-sep">Found automatically</div><button data-act="accept">✓ It’s legit: accept</button><button data-act="reject">✕ Not a lecture: reject</button>` : ''}
     ${CLOUD.editor ? `<div class="pop-sep">Editor</div>
       <button data-act="to-course">Add to a course…</button>
       ${added && added.includes(id) ? `${added.length > 1 ? '<button data-act="up">Move earlier in course</button><button data-act="down">Move later in course</button>' : ''}<button data-act="uncourse">Remove from this course</button>` : ''}
@@ -251,6 +253,7 @@ document.addEventListener('click', e => {
 function videoAction(act, id, list) {
   const v = VMAP.get(id);
   if (act === 'to-course') return openModal('add-to-course', id);
+  if (act === 'accept' || act === 'reject') return decide(id, act, v.topics[0]);
   if (act === 'up' || act === 'down') return moveInCourse(list, id, act === 'up' ? -1 : 1);
   if (act === 'uncourse') return editShared([{ path: ['courses', list, 'videos'], remove: [id] }], 'Removed from the course');
   if (act === 'unshare') {
@@ -322,14 +325,18 @@ function pageHome() {
   const series = shuffle(SERS, seeded(today())).slice(0, 8);
   const weekAgo = Date.now() - 7 * 864e5;
   const addedAt = v => v.addedAt || (v.added ? Date.parse(v.added + 'T12:00') : 0);
-  const fresh = V.filter(v => addedAt(v) > weekAgo && !isWatched(v.id)).sort((a, b) => addedAt(b) - addedAt(a) || (b.date || '').localeCompare(a.date || ''));
+  const fresh = V.concat(CLOUD.editor ? INBOX : []).filter(v => addedAt(v) > weekAgo && !isWatched(v.id))
+    .sort((a, b) => isPending(b) - isPending(a) || addedAt(b) - addedAt(a) || (b.date || '').localeCompare(a.date || ''));
+  const toCheck = fresh.filter(isPending).length;
   const rnd = seeded(today() + 7);
   const feed = applyFilters(sortList(shuffle(V.filter(v => v.pick), rnd).concat(shuffle(V.filter(v => !v.pick), rnd))));
   main().innerHTML = `
     ${chipsHTML()}
     ${cont.length ? `<div class="row-title"><h2>Continue watching</h2><a href="#/library">Library</a></div><div class="shelf">${cont.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
     ${later.length ? `<div class="row-title"><h2>Watch later</h2><a href="#/library">See all</a></div><div class="shelf">${later.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
-    ${fresh.length ? `<div class="row-title"><h2>New this week</h2><a href="#/new">See all ${fresh.length}</a></div><div class="shelf">${fresh.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
+    ${fresh.length ? `<div class="row-title"><h2>New this week!</h2><a href="#/new">See all ${fresh.length}</a></div>
+      ${toCheck ? `<div class="check-note">🔎 ${toCheck === 1 ? '1 of these was' : `${toCheck} of these were`} found automatically and ${toCheck === 1 ? 'needs' : 'need'} checking. Is each one a real lecture? Only you can see the ones marked <b>To check</b> until you accept them. <a href="#/inbox">Check them all</a></div>` : ''}
+      <div class="shelf">${fresh.slice(0, 12).map(v => cardHTML(v)).join('')}</div>` : ''}
     ${simons.length ? `<div class="row-title"><h2>Simons Collaboration on Celestial Holography</h2><a href="#/series/simons-2026">All talks</a></div><div class="shelf">${simons.map(v => cardHTML(v, { hideWho: false })).join('')}</div>` : ''}
     <div class="row-title"><h2>Courses & schools</h2><a href="#/series">See all ${SERS.length}</a></div>
     <div class="shelf">${series.map(seriesCardHTML).join('')}</div>
@@ -556,6 +563,9 @@ function pageWatch(id, params) {
           <a class="pill-btn" style="display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">YouTube ↗</a>
         </div>
       </div>
+      ${CLOUD.editor && isPending(v) ? `<div class="check-bar"><div><b>🔎 Found automatically. Is this a real lecture?</b><span>Only editors can see it until someone accepts it.</span></div>
+        <div class="rv-actions"><select data-rtopic="${v.id}">${CAT.topics.map(t => `<option value="${t.id}" ${t.id === v.topics[0] ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+        <button class="pill-btn primary" data-review="accept" data-id="${v.id}">Accept</button><button class="pill-btn" data-review="reject" data-id="${v.id}">Reject</button></div></div>` : ''}
       <div class="info-box">
         ${[v.views ? fmtViews(v.views) : '', v.duration ? fmtDur(v.duration) : '', LEVELS[v.level] ? `<b>${LEVELS[v.level]}</b>` : '', ...v.topics.map(t => TOPICS.get(t) ? `<a href="#/topic/${t}">${esc(TOPICS.get(t).name)}</a>` : '')].filter(Boolean).join(' · ')}
         ${s ? `<div style="margin-top:6px">Part ${s.videos.indexOf(id) + 1} of <a href="#/series/${s.id}">${esc(s.title)}</a></div>` : ''}
@@ -845,13 +855,17 @@ function pageInbox() {
     ${INBOX.length ? `<div class="rv-list">${INBOX.map(row).join('')}</div>` : '<div class="empty"><h3>All done ✓</h3><p>New finds show up here after the nightly search.</p></div>'}
     ${decided.length ? `<div class="row-title"><h2>Decided recently</h2></div><div class="rv-done">${decided.map(({ v, r }) => `<div><span class="${r.d}">${r.d === 'accept' ? '✓ Accepted' : '✕ Rejected'}</span> <a href="#/watch/${v.id}">${esc(v.title)}</a>${r.by ? ` <small>by ${esc(r.by)}</small>` : ''} <button data-review="undo" data-id="${v.id}">Undo</button></div>`).join('')}</div>` : ''}`;
 }
+function decide(id, d, topic) {
+  return editShared([d === 'undo' ? { path: ['review', id], del: true } : { path: ['review', id], value: { d, topic: d === 'accept' ? topic || null : null, by: CLOUD.user?.name || '', at: Date.now() } }],
+    d === 'accept' ? 'Accepted: everyone can see it now' : d === 'reject' ? 'Rejected: it won’t come back' : 'Back in the list');
+}
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-review]'); if (!b) return;
   const id = b.dataset.id, d = b.dataset.review;
   const topic = document.querySelector(`[data-rtopic="${id}"]`)?.value;
   b.closest('.rv-row')?.classList.add('leaving');
-  await editShared([d === 'undo' ? { path: ['review', id], del: true } : { path: ['review', id], value: { d, topic: d === 'accept' ? topic : null, by: CLOUD.user?.name || '', at: Date.now() } }],
-    d === 'accept' ? 'Accepted' : d === 'reject' ? 'Rejected' : 'Back in the list').catch(() => b.closest('.rv-row')?.classList.remove('leaving'));
+  const bar = b.closest('.check-bar');
+  await decide(id, d, topic).then(() => bar && bar.remove(), () => b.closest('.rv-row')?.classList.remove('leaving'));
 });
 // Decisions that tools/apply_review.py already moved into the catalog are no longer needed online.
 let pruned = false;
@@ -998,7 +1012,8 @@ function render(keepScroll) {
     case 'picks': pageList('Picks for Ari', 'Hand-picked lectures, schools and talks.', V.filter(v => v.pick)); break;
     case 'all': pageList('Everything', `${V.length} videos`, V); break;
     case 'new': { const cut = Date.now() - 30 * 864e5, at = v => v.addedAt || (v.added ? Date.parse(v.added + 'T12:00') : 0);
-      pageList('New on AriTube', 'Talks added in the last 30 days, newest first. New talks by the researchers are found automatically every night.', V.filter(v => at(v) > cut).sort((a, b) => at(b) - at(a))); break; }
+      pageList('New on AriTube', 'Talks added in the last 30 days, newest first. New talks by the researchers are found automatically every night.' + (CLOUD.editor && INBOX.length ? ' The ones marked <b>To check</b> are visible only to editors until someone accepts them.' : ''),
+        V.concat(CLOUD.editor ? INBOX : []).filter(v => at(v) > cut).sort((a, b) => isPending(b) - isPending(a) || at(b) - at(a))); break; }
     case 'stats': pageStats(); break;
     case 'inbox': pageInbox(); break;
     case 'topic': pageTopic(parts[1]); break;

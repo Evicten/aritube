@@ -55,7 +55,7 @@ The site writes at most once every 30 seconds while someone watches, which keeps
 
 `.github/workflows/nightly.yml` runs `tools/nightly.py` every night. The script searches YouTube for the newest videos that mention each researcher in `data/researchers.json`, keeps long ones whose title names them, drops known junk (podcasts, interviews, clips), and adds the new finds to `data/inbox.json`. Then it rebuilds the catalog and commits it. It doesn't use AI: topics come from the keyword rules in `tools/build_catalog.py`.
 
-New finds stay hidden from visitors. Editors see them on the **To review** page, where they can pick a topic and accept or reject each one. Accepted videos appear for everyone at once, under "New this week". Rejected ones disappear.
+New finds stay hidden from visitors. Editors see them in "New this week!" with a **To check** label, and on the **To review** page. They can accept or reject each one from the card's ⋮ menu, from a bar above the video, or on the To review page, where they can also pick the topic. Accepted videos appear for everyone at once, under "New this week". Rejected ones disappear.
 
 Once in a while, move the decisions into the repository:
 

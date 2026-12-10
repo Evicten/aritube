@@ -340,3 +340,9 @@ a.bar-row:hover .bar-label { color: var(--accent); }
 .rv-done button { color: var(--accent); margin-left: 6px; }
 .rv-done small { color: var(--text-3); }
 @media (max-width: 640px) { .rv-row { grid-template-columns: 1fr; } }
+.badge-tl .check { background: #b45309; color: #fff; }
+.check-note { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: -4px 0 12px; color: var(--text); font-size: 13px; }
+.check-note a { color: var(--accent); font-weight: 600; margin-left: 4px; }
+.check-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; }
+.check-bar span { display: block; color: var(--text-2); font-size: 13px; }
+.check-bar .rv-actions { margin-top: 0; }
